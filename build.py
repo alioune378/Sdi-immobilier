@@ -43,9 +43,9 @@ def page(fn, title, desc, cur, body, inner=True):
 <script src="js/site.js"></script></body></html>'''
     open(os.path.join(OUT, fn), "w").write(doc)
 
-def phero(eyebrow, h1, lede, cta=""):
-    return f'''<section class="hero page-hero"><img class="pic" src="assets/scene-hero.svg" alt="Illustration d'une résidence contemporaine au crépuscule"><div class="shade"></div>
-<div class="copy"><div class="eyebrow l">{eyebrow}</div><h1 style="margin-top:14px">{h1}</h1><p class="lede">{lede}</p>{cta}</div><span class="prov">Illustration</span></section>'''
+def phero(eyebrow, h1, lede, cta="", img="dakar-corniche", alt="Photo d'illustration"):
+    return f'''<section class="hero page-hero"><img class="pic" src="assets/{img}.jpg" alt="{alt}"><div class="shade"></div>
+<div class="copy"><div class="eyebrow l">{eyebrow}</div><h1 style="margin-top:14px">{h1}</h1><p class="lede">{lede}</p>{cta}</div></section>'''
 
 def ul(items): return '<ul class="list">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
@@ -65,13 +65,13 @@ LAUREL_R = '<svg width="13" height="34" viewBox="0 0 14 36" aria-hidden="true"><
 SKETCH = '<svg class="sketch" viewBox="0 0 700 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="#E2D3BC" stroke-width=".8"><path d="M380 30h260v240H380zM400 50h90v70h-90zM510 50h110v130H510zM400 140h90v110h-90zM360 80h320M450 0v300M580 0v300"/><circle cx="580" cy="150" r="70"/></g></svg>'
 
 # ---------------- HOME ----------------
-home = f'''<section class="hero"><img class="pic" src="assets/scene-hero.svg" alt="Illustration d'une résidence contemporaine au crépuscule"><div class="shade"></div>
+home = f'''<section class="hero"><img class="pic" src="assets/dakar-corniche.jpg" alt="Vue aérienne de Dakar et de la Corniche"><div class="shade"></div>
 <ol class="idx" aria-hidden="true"><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li></ol>
 <div class="copy"><div class="eyebrow l">Dakar — Sénégal — Patrimoine &amp; Développement</div>
 <h1>L'architecture<br>d'un <i>héritage</i>.</h1>
 <p class="lede">Nous transformons le potentiel foncier en lieux de vie contemporains, durables et porteurs de valeur.</p>
 <div class="cta"><a class="btn btn-gold" href="histoire.html">Découvrez notre vision {A}</a><a class="btn btn-line" href="investir.html">Investir avec SDI {A}</a><a class="link" href="contact.html">Parlez-nous de votre projet {A}</a></div></div>
-<span class="prov">Illustration — photographies à venir</span></section>
+</section>
 
 <section class="feats" aria-label="Nos compétences">
 <div class="feat">{LAUREL_L}<span class="num">59<sup>+</sup></span>{LAUREL_R}<span>Années<br>d'expertise familiale</span></div>
@@ -87,7 +87,7 @@ home = f'''<section class="hero"><img class="pic" src="assets/scene-hero.svg" al
 </div></section>
 
 <section class="split">
-<div class="panel sky"><img src="assets/scene-yoff.svg" alt="Illustration, ne représentant pas la Résidence Yoff"><span class="prov">Illustration — photos réelles de Yoff à venir</span><div class="in">
+<div class="panel sky"><img src="assets/dakar-plateau.jpg" alt="Vue aérienne de Dakar, photo d'illustration"><span class="prov">Dakar — photo d'illustration</span><div class="in">
 <div class="eyebrow l">Nos réalisations parlent pour nous</div><h2>Résidence <i>Yoff</i></h2>
 <p style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.25">Moins de 150 m².<br>Une autre façon de voir grand.</p>
 <p style="max-width:330px">Découvrez comment notre famille a transformé une parcelle de moins de 150 m² à Yoff en une résidence contemporaine R+3, alliant optimisation de l'espace, confort et élégance architecturale.</p>
@@ -103,8 +103,8 @@ home = f'''<section class="hero"><img class="pic" src="assets/scene-hero.svg" al
 <div><div class="eyebrow l rule-title">Nos projets</div><h2 style="font-size:clamp(32px,3vw,40px);margin-top:12px">Des projets qui façonnent le Dakar de demain.</h2>
 <p style="margin-top:14px;color:#C9D2DA;font-size:15px;max-width:400px">Notre ambition est de transformer les propriétés sous-exploitées et les terrains à fort potentiel en programmes immobiliers adaptés aux besoins d'aujourd'hui et aux aspirations des générations futures.</p>
 <p style="margin-top:16px"><a class="link g" href="projets.html" style="color:#fff">Découvrir nos projets {A}</a></p></div>
-<a class="card" href="projets.html#liberte-6"><span class="thumb"><img src="assets/scene-liberte.svg" alt="Visuel d'inspiration architecturale, non contractuel"><span class="prov">Inspiration — non contractuel</span></span><span class="meta"><h3>Résidence<br>Liberté 6</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">En étude</span>{CIRC}</span></span></a>
-<a class="card" href="projets.html#futurs"><span class="thumb"><img src="assets/scene-futurs.svg" alt="Illustration de la côte de Dakar au coucher du soleil"></span><span class="meta"><h3>Nos futurs<br>développements</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">À venir</span>{CIRC}</span></span></a>
+<a class="card" href="projets.html#liberte-6"><span class="thumb"><img src="assets/plans-chantier.jpg" alt="Photo d'illustration, non contractuelle"></span><span class="meta"><h3>Résidence<br>Liberté 6</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">En étude</span>{CIRC}</span></span></a>
+<a class="card" href="projets.html#futurs"><span class="thumb"><img src="assets/lotissement-aerien.jpg" alt="Terrain en cours d'aménagement, photo d'illustration"></span><span class="meta"><h3>Nos futurs<br>développements</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">À venir</span>{CIRC}</span></span></a>
 </div></section>
 
 <section class="paper band"><div class="wrap">
@@ -120,7 +120,7 @@ page("index.html", "SDI – Promoteur immobilier et expertise foncière au Sén�
      "index.html", home, inner=False)
 
 # ---------------- HISTOIRE ----------------
-hist = phero("Notre histoire", "Un héritage familial.<br>Une <i>ambition</i> collective.", "L'expertise d'une famille. L'ambition d'une nouvelle génération.") + f'''
+hist = phero("Notre histoire", "Un héritage familial.<br>Une <i>ambition</i> collective.", "L'expertise d'une famille. L'ambition d'une nouvelle génération.", img="dakar-plateau") + f'''
 <section class="paper band"><div class="wrap cols">
 <div style="display:flex;flex-direction:column;gap:18px"><div class="slot" style="aspect-ratio:4/5">Emplacement réservé : photographie d'archive authentique de Magaye Sène, à fournir par la famille.</div></div>
 <div class="prose">
@@ -189,6 +189,7 @@ POLES = [
   "Situations accompagnées", ["Contestations de limites parcellaires.", "Conflits entre propriétaires ou occupants.", "Difficultés liées aux documents fonciers.", "Problèmes de morcellement et de délimitation.", "Situations foncières familiales complexes.", "Difficultés de régularisation.", "Désaccords liés à l'occupation ou à l'utilisation d'un terrain.", "Coordination avec les interlocuteurs administratifs et professionnels concernés."],
   "SDI ne se substitue pas aux autorités administratives, aux juridictions, aux avocats ou aux notaires. Les interventions juridiques réglementées sont confiées aux professionnels habilités.", ("contact.html#besoin-litige", "Présenter mon dossier foncier")),
 ]
+POLEIMG = {'promotion': 'construction-echafaudage', 'evaluation': 'plan-foncier', 'construction': 'chantier-suivi', 'amenagement': 'lotissement-aerien', 'litiges': 'reunion-plans'}
 chips = "".join(f'<li><a href="#{p[0]}">{p[1]} — {p[2]}</a></li>' for p in POLES)
 poles = ""
 for pid, n, t, tl, paras, lt, items, note, (bh, bt) in POLES:
@@ -196,14 +197,14 @@ for pid, n, t, tl, paras, lt, items, note, (bh, bt) in POLES:
     nt = f'<p class="note">{note}</p>' if note else ""
     poles += f'''<article class="pole" id="{pid}"><div class="n">{n}</div>
 <div><div class="eyebrow">Pôle {n}</div><h2>{t}</h2><p class="tagline">{tl}</p><div class="prose" style="margin-top:18px">{ps}</div>{nt}<p style="margin-top:22px"><a class="btn btn-dark" href="{bh}">{bt} {A}</a></p></div>
-<div><h3>{lt}</h3>{ul(items)}</div></article>'''
-exp = phero("Nos domaines d'expertise", "Une vision <i>globale</i><br>de l'immobilier.", "De l'analyse du foncier à la réalisation d'un programme immobilier, SDI réunit des compétences complémentaires pour accompagner les différentes étapes de votre projet. Notre approche repose sur cinq pôles d'activité.") + f'''
+<div><img class="pole-img" src="assets/{POLEIMG[pid]}.jpg" alt="Photo d'illustration"><h3>{lt}</h3>{ul(items)}</div></article>'''
+exp = phero("Nos domaines d'expertise", "Une vision <i>globale</i><br>de l'immobilier.", "De l'analyse du foncier à la réalisation d'un programme immobilier, SDI réunit des compétences complémentaires pour accompagner les différentes étapes de votre projet. Notre approche repose sur cinq pôles d'activité.", img="architecte-conception") + f'''
 <section class="paper band"><div class="wrap"><ul class="chips" aria-label="Les cinq pôles">{chips}</ul>{poles}</div></section>'''
 page("expertise.html", "Expertise, construction, aménagement et litiges fonciers au Sénégal – SDI",
      "Les cinq pôles de SDI : promotion immobilière, expertise et évaluation, conception et construction, aménagement et morcellement, assistance dans les litiges fonciers.", "expertise.html", exp)
 
 # ---------------- RÉALISATIONS ----------------
-real = phero("Nos réalisations", "Le savoir-faire<br>prend <i>forme</i>.", "Nos références illustrent les compétences, la créativité et l'expérience technique réunies au sein de notre famille. Chaque réalisation raconte une histoire : celle d'un besoin, d'un terrain, d'une vision et d'un travail collectif.") + f'''
+real = phero("Nos réalisations", "Le savoir-faire<br>prend <i>forme</i>.", "Nos références illustrent les compétences, la créativité et l'expérience technique réunies au sein de notre famille. Chaque réalisation raconte une histoire : celle d'un besoin, d'un terrain, d'une vision et d'un travail collectif.", img="construction-echafaudage") + f'''
 <section class="deep band" id="yoff"><div class="wrap">
 <div class="eyebrow l">Référence familiale réalisée</div>
 <h2 style="font-size:clamp(40px,4.6vw,64px);margin-top:12px">Résidence <i>Yoff</i></h2>
@@ -225,10 +226,10 @@ real = phero("Nos réalisations", "Le savoir-faire<br>prend <i>forme</i>.", "Nos
 page("realisations.html", "Résidence Yoff R+3 – Savoir-faire architectural familial", "La Résidence Yoff : une résidence familiale R+3 sur moins de 150 m² à Dakar, conçue et réalisée par des membres de la famille fondatrice de SDI.", "realisations.html", real)
 
 # ---------------- PROJETS ----------------
-proj = phero("Nos projets et programmes", "Imaginer les lieux<br>de vie de <i>demain</i>.", "SDI ambitionne de développer des programmes résidentiels qui répondent aux enjeux d'optimisation foncière, de qualité architecturale et d'évolution des besoins immobiliers au Sénégal.") + f'''
+proj = phero("Nos projets et programmes", "Imaginer les lieux<br>de vie de <i>demain</i>.", "SDI ambitionne de développer des programmes résidentiels qui répondent aux enjeux d'optimisation foncière, de qualité architecturale et d'évolution des besoins immobiliers au Sénégal.", img="lotissement-aerien") + f'''
 <section class="white band"><div class="wrap cols"><p class="lead">Notre stratégie repose notamment sur l'identification de propriétés anciennes et de terrains dont le potentiel peut être révélé à travers de nouveaux projets.</p><div></div></div></section>
 <section class="navy band" id="liberte-6"><div class="wrap cols">
-<figure style="margin:0;position:relative"><img src="assets/scene-liberte.svg" alt="Visuel d'inspiration architecturale, non contractuel" style="width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption style="font-size:12.5px;color:#9AA8B5;margin-top:10px">Visuel d'inspiration architecturale — non contractuel. Les plans définitifs seront publiés après validation.</figcaption></figure>
+<figure style="margin:0;position:relative"><img src="assets/plans-chantier.jpg" alt="Photo d'illustration, non contractuelle" style="width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption style="font-size:12.5px;color:#9AA8B5;margin-top:10px">Photo d'illustration — non contractuelle. Les plans définitifs seront publiés après validation.</figcaption></figure>
 <div><span class="tag">Projet en cours d'étude</span><h2 style="font-size:clamp(36px,4vw,54px);margin-top:16px">Résidence <i>Liberté 6</i></h2><p class="lead" style="color:#fff;margin-top:8px">Un nouveau chapitre de notre héritage.</p>
 <div class="prose" style="margin-top:18px"><p>Envisagé sur une propriété familiale située à Liberté 6, Dakar, ce projet traduit notre ambition de transformer un patrimoine existant en une résidence contemporaine à forte valeur d'usage.</p><p>Le programme fait actuellement l'objet de réflexions architecturales, techniques et financières.</p><p>Notre objectif est d'étudier une solution résidentielle conciliant confort, optimisation des espaces, qualité de construction et valorisation du patrimoine.</p></div>
 <p class="notice" style="margin-top:20px">La configuration définitive, les surfaces, les disponibilités, les prix et le calendrier seront communiqués après validation.</p>
@@ -241,7 +242,7 @@ proj = phero("Nos projets et programmes", "Imaginer les lieux<br>de vie de <i>de
 page("projets.html", "Projets et programmes immobiliers à Dakar – SDI", "Les projets de SDI : la Résidence Liberté 6, en cours d'étude, et nos futurs développements à Dakar.", "projets.html", proj)
 
 # ---------------- INVESTIR ----------------
-inv = phero("Investir avec SDI", "Investir dans une vision.<br>Construire une <i>valeur durable</i>.", "Le Sénégal représente pour de nombreux investisseurs et membres de la diaspora une opportunité de développer un patrimoine immobilier et de participer à des projets ancrés dans l'économie locale.", f'<div class="cta"><a class="btn btn-gold" href="contact.html#besoin-investissement">Organiser un entretien confidentiel {A}</a></div>') + f'''
+inv = phero("Investir avec SDI", "Investir dans une vision.<br>Construire une <i>valeur durable</i>.", "Le Sénégal représente pour de nombreux investisseurs et membres de la diaspora une opportunité de développer un patrimoine immobilier et de participer à des projets ancrés dans l'économie locale.", f'<div class="cta"><a class="btn btn-gold" href="contact.html#besoin-investissement">Organiser un entretien confidentiel {A}</a></div>', img="dakar-plateau") + f'''
 <section class="paper band"><div class="wrap cols">
 <div><p class="lead">SDI souhaite construire des relations durables avec des partenaires qui partagent notre vision du développement immobilier : une approche structurée, transparente et fondée sur l'analyse de chaque projet.</p></div>
 <div><h3 class="eyebrow" style="font-family:Jost;margin-bottom:12px">Nos interlocuteurs</h3>{ul(["Investisseurs privés.","Sénégalais de la diaspora.","Partenaires financiers.","Entreprises et investisseurs institutionnels.","Propriétaires fonciers.","Partenaires techniques et commerciaux."])}</div>
@@ -262,7 +263,7 @@ inv = phero("Investir avec SDI", "Investir dans une vision.<br>Construire une <i
 page("investir.html", "Investir dans l'immobilier au Sénégal – SDI", "Découvrez les possibilités de partenariat et de développement immobilier avec SDI, entreprise familiale sénégalaise à vision internationale.", "investir.html", inv)
 
 # ---------------- DIASPORA ----------------
-dia = phero("Espace Diaspora", "Votre avenir au Sénégal<br>commence <i>ici</i>.", "Vivre à l'étranger ne devrait pas constituer un obstacle à la réalisation d'un projet immobilier au Sénégal.") + f'''
+dia = phero("Espace Diaspora", "Votre avenir au Sénégal<br>commence <i>ici</i>.", "Vivre à l'étranger ne devrait pas constituer un obstacle à la réalisation d'un projet immobilier au Sénégal.", img="dakar-corniche") + f'''
 <section class="paper band"><div class="wrap cols">
 <div class="prose"><p class="lead">Nous comprenons les préoccupations liées à la distance : disponibilité des informations, suivi des travaux, compréhension des documents et confiance dans les interlocuteurs locaux.</p><p style="margin-top:18px">SDI souhaite proposer un accompagnement adapté aux Sénégalais établis à l'étranger ainsi qu'aux investisseurs internationaux.</p></div>
 <div><h3 class="eyebrow" style="font-family:Jost;margin-bottom:12px">Vous souhaitez</h3>{ul(["Construire une résidence familiale au Sénégal.","Acheter un appartement.","Préparer votre retour au pays.","Valoriser un terrain familial.","Résoudre une difficulté foncière.","Étudier un investissement locatif.","Développer un projet immobilier à distance."])}</div>
@@ -278,16 +279,16 @@ dia = phero("Espace Diaspora", "Votre avenir au Sénégal<br>commence <i>ici</i>
 page("diaspora.html", "Immobilier au Sénégal pour la diaspora – SDI", "Vous vivez à l'étranger et souhaitez construire, acheter ou valoriser un bien immobilier au Sénégal ? Découvrez l'accompagnement diaspora de SDI.", "", dia)
 
 # ---------------- PROPRIÉTAIRES ----------------
-pro = phero("Propriétaires fonciers", "Votre terrain peut devenir<br>bien plus qu'un <i>terrain</i>.", "Vous possédez une ancienne maison, un terrain non exploité ou une propriété familiale dont vous souhaitez révéler le potentiel ?") + f'''
+pro = phero("Propriétaires fonciers", "Votre terrain peut devenir<br>bien plus qu'un <i>terrain</i>.", "Vous possédez une ancienne maison, un terrain non exploité ou une propriété familiale dont vous souhaitez révéler le potentiel ?", img="geometre-coucher") + f'''
 <section class="paper band"><div class="wrap cols">
 <div class="prose"><p class="lead">SDI étudie les possibilités de transformation et de valorisation immobilière adaptées à votre situation.</p><p style="margin-top:18px">Chaque proposition est étudiée individuellement, en fonction des caractéristiques du bien, de sa situation foncière et de sa faisabilité.</p><p style="margin-top:24px"><a class="btn btn-dark" href="contact.html#besoin-vente">Proposer un terrain ou une propriété {A}</a></p></div>
-<div><h3 class="eyebrow" style="font-family:Jost;margin-bottom:12px">Plusieurs possibilités peuvent être étudiées</h3>{ul(["Vente de votre propriété.","Aménagement ou morcellement.","Démolition et reconstruction.","Développement d'une résidence.","Partenariat de développement immobilier.","Valorisation et transmission du patrimoine familial."])}</div>
+<div><img class="pole-img" src="assets/station-totale.jpg" alt="Station totale sur un terrain, photo d'illustration"><h3 class="eyebrow" style="font-family:Jost;margin-bottom:12px">Plusieurs possibilités peuvent être étudiées</h3>{ul(["Vente de votre propriété.","Aménagement ou morcellement.","Démolition et reconstruction.","Développement d'une résidence.","Partenariat de développement immobilier.","Valorisation et transmission du patrimoine familial."])}</div>
 </div></section>'''
 page("proprietaires.html", "Valorisation et vente de terrains à Dakar – SDI", "Propriétaires : SDI étudie la vente, l'aménagement, le morcellement ou le développement de votre terrain ou propriété à Dakar.", "", pro)
 
 # ---------------- MÉTHODE ----------------
 steps = [("01","Écouter et comprendre","Identifier vos besoins, vos objectifs, votre budget et les contraintes de votre projet."),("02","Analyser","Étudier le terrain, les documents, l'environnement et les possibilités techniques."),("03","Concevoir","Définir une approche adaptée, cohérente avec les besoins et le potentiel du projet."),("04","Planifier","Structurer les étapes, les ressources, le budget et les responsabilités."),("05","Réaliser","Coordonner les intervenants et suivre les différentes étapes d'exécution."),("06","Transmettre","Accompagner la finalisation du projet et favoriser une gestion durable du patrimoine créé.")]
-met = phero("Notre méthode", "Chaque projet commence<br>par les <i>bonnes questions</i>.", "Six étapes pour conduire un projet immobilier avec rigueur, de la première écoute à la transmission du patrimoine.") + f'''
+met = phero("Notre méthode", "Chaque projet commence<br>par les <i>bonnes questions</i>.", "Six étapes pour conduire un projet immobilier avec rigueur, de la première écoute à la transmission du patrimoine.", img="plans-chantier") + f'''
 <section class="paper band"><div class="wrap"><div class="steps">{"".join(f"<div><b>{n}</b><h3>{t}</h3><p>{d}</p></div>" for n,t,d in steps)}</div></div></section>
 <section class="navy band" id="transparence"><div class="wrap cols">
 <div><div class="eyebrow l">Notre engagement transparence</div><h2 style="font-size:clamp(32px,3.4vw,46px);margin-top:12px">La confiance se construit à chaque étape.</h2><p style="margin-top:16px;color:#C9D2DA">Nous croyons que la qualité d'un projet immobilier se mesure autant à son résultat qu'à la manière dont il est conduit.</p></div>
@@ -299,7 +300,7 @@ page("methode.html", "Notre méthode et engagement transparence – SDI", "La m�
 # ---------------- MAGAZINE ----------------
 topics = ["Comment préparer un projet immobilier au Sénégal depuis l'étranger ?","Morcellement d'un terrain : comprendre les étapes essentielles.","Comment optimiser une petite parcelle urbaine ?","Litiges fonciers : pourquoi l'analyse documentaire est essentielle.","Comment valoriser une ancienne maison familiale à Dakar ?","Les points à étudier avant d'acquérir un terrain.","Pourquoi faire évaluer un bien immobilier ?","Construire au Sénégal : de la conception à la réalisation.","Comment préparer un projet de transmission immobilière familiale ?","Résidence Yoff : les enseignements d'un projet R+3 sur moins de 150 m²."]
 cats = ["Immobilier et patrimoine","Architecture et construction","Foncier et aménagement","Investissement et diaspora","Actualités SDI","Journal des réalisations"]
-mag = phero("Magazine SDI", "Comprendre. Découvrir.<br><i>Construire</i>.", "Retrouvez nos analyses, conseils et réflexions consacrés à l'immobilier, à la construction, à l'aménagement et au foncier au Sénégal.") + f'''
+mag = phero("Magazine SDI", "Comprendre. Découvrir.<br><i>Construire</i>.", "Retrouvez nos analyses, conseils et réflexions consacrés à l'immobilier, à la construction, à l'aménagement et au foncier au Sénégal.", img="geometres-terrain") + f'''
 <section class="paper band"><div class="wrap">
 <ul class="chips" aria-label="Catégories">{"".join(f"<li><a>{c}</a></li>" for c in cats).replace("<a>",'<a href="#a-paraitre">')}</ul>
 <div class="head" id="a-paraitre"><div class="eyebrow">À paraître</div><h2>Nos premiers sujets.</h2><p>Les articles seront publiés après relecture et validation par les professionnels concernés.</p></div>
@@ -310,7 +311,7 @@ page("magazine.html", "Magazine SDI – Immobilier, construction et foncier au S
 # ---------------- CONTACT ----------------
 needs = [("achat","Achat immobilier"),("promotion","Promotion immobilière"),("construction","Conception et construction"),("evaluation","Expertise et évaluation"),("amenagement","Aménagement foncier"),("morcellement","Morcellement"),("lotissement","Lotissement"),("litige","Litige foncier"),("vente","Vente de terrain ou de propriété"),("investissement","Investissement et partenariat"),("autre","Autre demande")]
 faq = [("SDI accompagne-t-elle les Sénégalais vivant à l'étranger ?","Oui. L'accompagnement de la diaspora constitue l'un des axes de développement de SDI."),("Puis-je vous confier un projet de construction ?","Vous pouvez nous présenter votre projet afin que nous étudiions vos besoins, votre terrain et les possibilités de réalisation."),("Proposez-vous des services de morcellement ?","Oui. Le morcellement, l'aménagement et l'accompagnement foncier font partie des domaines d'activité de SDI."),("Pouvez-vous m'aider concernant un litige foncier ?","Nous pouvons examiner votre situation, identifier les démarches envisageables et vous accompagner dans la recherche de solutions avec les interlocuteurs compétents."),("Puis-je proposer mon terrain à SDI ?","Oui. Nous étudions les propriétés présentant un potentiel d'acquisition, de valorisation ou de partenariat immobilier."),("Vos futurs appartements sont-ils déjà disponibles à la vente ?","Les disponibilités seront communiquées après validation officielle de chaque programme."),("Puis-je investir dans un projet SDI ?","Vous pouvez nous contacter pour présenter vos objectifs et étudier les possibilités de collaboration dans un cadre adapté."),("Puis-je obtenir une estimation de mon bien ?","Vous pouvez transmettre les caractéristiques de votre propriété afin que nous déterminions les conditions d'une prestation d'évaluation.")]
-con = phero("Contact", "Donnons forme à<br>votre <i>ambition</i>.", "Vous avez un projet immobilier, une question foncière ou une proposition de partenariat ? Présentez-nous votre situation afin que nous puissions identifier les possibilités d'accompagnement.") + f'''
+con = phero("Contact", "Donnons forme à<br>votre <i>ambition</i>.", "Vous avez un projet immobilier, une question foncière ou une proposition de partenariat ? Présentez-nous votre situation afin que nous puissions identifier les possibilités d'accompagnement.", img="chantier-suivi") + f'''
 <section class="paper band"><div class="wrap cols">
 <div><div class="eyebrow">Sélectionnez votre besoin</div><h2 style="font-size:clamp(30px,3vw,40px);margin-top:12px">Présentez-nous votre situation.</h2>
 <p class="notice" style="margin-top:22px">Pour les dossiers fonciers, ne joignez aucun document sensible à ce formulaire. Nous vous indiquerons un moyen sécurisé de les transmettre si nécessaire.</p></div>

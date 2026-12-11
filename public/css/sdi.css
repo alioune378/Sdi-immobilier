@@ -222,3 +222,6 @@ details p{padding:0 0 20px;color:var(--graphite);max-width:70ch}
 .proj .card .thumb img{width:100%;aspect-ratio:2/1;object-fit:cover}
 .proj .card .thumb .prov{font-size:8.5px;right:4px;bottom:4px}
 @media (max-width:640px){.proj .card .thumb{width:45%}}
+.pole-img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:24px}
+.hero .shade{background:linear-gradient(180deg,rgba(10,16,26,.72) 0,rgba(10,16,26,.25) 22%,transparent 40%),linear-gradient(90deg,rgba(20,24,32,.55),rgba(20,24,32,.15) 45%,transparent 60%)}
+@media (max-width:640px){.hero .shade{background:linear-gradient(180deg,rgba(20,26,38,.55),rgba(20,26,38,.15) 28%,rgba(13,20,30,.88) 58%,#11161E)}}
