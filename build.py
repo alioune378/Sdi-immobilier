@@ -74,7 +74,7 @@ home = f'''<section class="hero"><img class="pic" src="assets/dakar-corniche.jpg
 </section>
 
 <section class="feats" aria-label="Nos compétences">
-<div class="feat">{LAUREL_L}<span class="num">59<sup>+</sup></span>{LAUREL_R}<span>Années<br>d'expertise familiale</span></div>
+<div class="feat">{LAUREL_L}<span class="num">50<sup>+</sup></span>{LAUREL_R}<span>Années<br>d'expertise familiale</span></div>
 <div class="feat">{ICONS["compass"]}<span>Conception<br>&amp; développement</span></div>
 <div class="feat">{ICONS["layers"]}<span>Construction<br>&amp; réalisation</span></div>
 <div class="feat">{ICONS["plot"]}<span>Expertise &amp;<br>aménagement foncier</span></div>
@@ -82,7 +82,7 @@ home = f'''<section class="hero"><img class="pic" src="assets/dakar-corniche.jpg
 </section>
 
 <section class="white band" style="padding-block:56px"><div class="wrap cols">
-<p class="lead">Forte d'un héritage familial de plus de 59 ans d'expérience, Sène Développement Immobilier réunit expertise foncière, créativité architecturale, maîtrise de la construction et vision internationale.</p>
+<p class="lead">Forte d'un héritage familial de plus de 50 ans d'expérience, Sène Développement Immobilier réunit expertise foncière, créativité architecturale, maîtrise de la construction et vision internationale.</p>
 <div class="prose"><p>Promotion immobilière, expertise et évaluation, conception et construction, aménagement et morcellement, assistance dans les litiges fonciers : SDI accompagne l'ensemble du cycle de vie de l'immobilier, du terrain lui-même jusqu'au patrimoine transmis aux générations futures.</p><p style="margin-top:18px"><a class="link" href="expertise.html">Nos domaines d'expertise {A}</a></p></div>
 </div></section>
 
@@ -124,7 +124,7 @@ hist = phero("Notre histoire", "Un héritage familial.<br>Une <i>ambition</i> co
 <section class="paper band"><div class="wrap cols">
 <div style="display:flex;flex-direction:column;gap:18px"><div class="slot" style="aspect-ratio:4/5">Emplacement réservé : photographie d'archive authentique de Magaye Sène, à fournir par la famille.</div></div>
 <div class="prose">
-<p class="lead" style="margin-bottom:22px">L'histoire de Sène Développement Immobilier trouve ses racines dans le parcours professionnel de Magaye Sène, dont plus de 59 années d'expérience dans le domaine immobilier et foncier constituent le socle de notre savoir-faire familial.</p>
+<p class="lead" style="margin-bottom:22px">L'histoire de Sène Développement Immobilier trouve ses racines dans le parcours professionnel de Magaye Sène, dont plus de 50 années d'expérience dans le domaine immobilier et foncier constituent le socle de notre savoir-faire familial.</p>
 <p>Son expérience dans l'évaluation immobilière, la connaissance du foncier, la conception et les activités de géomètre a permis de transmettre à ses enfants une compréhension approfondie des enjeux liés à la propriété, à l'aménagement et à la construction.</p>
 <p>Aujourd'hui, une nouvelle génération prolonge cet héritage en y intégrant des compétences complémentaires : conception architecturale, exécution des travaux, gestion foncière, stratégie commerciale, modélisation financière et transformation numérique.</p>
 <p>SDI est née de cette volonté de réunir ces compétences au sein d'une même structure.</p>
@@ -152,7 +152,7 @@ hist = phero("Notre histoire", "Un héritage familial.<br>Une <i>ambition</i> co
 <div><div class="eyebrow">Vision</div><p class="lead" style="margin-top:12px">Devenir un acteur de référence du développement immobilier et foncier au Sénégal, reconnu pour son savoir-faire, sa créativité, sa transparence et sa capacité à accompagner les investisseurs locaux et internationaux.</p></div>
 </div></section>'''
 page("histoire.html", "Sène Développement Immobilier – Notre héritage familial",
-     "L'histoire de SDI : plus de 59 ans d'expérience familiale en immobilier et foncier, portés par une nouvelle génération.", "histoire.html", hist)
+     "L'histoire de SDI : plus de 50 ans d'expérience familiale en immobilier et foncier, portés par une nouvelle génération.", "histoire.html", hist)
 
 # ---------------- EXPERTISE ----------------
 POLES = [
