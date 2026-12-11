@@ -205,3 +205,16 @@ details p{padding:0 0 20px;color:var(--graphite);max-width:70ch}
  .proj .card img{width:45%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* clean placeholders: line drawings, no photography until licensed images arrive */
+.hero .art{position:absolute;right:4%;bottom:0;width:52%;height:92%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.hero .art .elev{width:100%;height:100%}
+.page-hero .art{width:44%;height:88%}
+.art-note{position:absolute;right:16px;bottom:10px;font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;border:1px solid var(--rule);background:linear-gradient(160deg,#EFE6D6,#E2D3BC);color:#6B5B40;font-size:12.5px;line-height:1.4}
+.ph.dark{border-color:#2A3B48;background:linear-gradient(160deg,#16293A,#0F1F2C);color:#9AA8B5}
+.ph svg{width:46%;max-width:150px;height:auto}
+.yoff-ph{position:absolute;right:0;top:0;bottom:0;width:46%;padding:22px}
+.yoff-ph .ph{height:100%;border-color:rgba(255,255,255,.25);background:rgba(13,28,39,.18);color:#E6ECF1}
+.proj .card .ph{width:52%;flex:none}
+@media (max-width:640px){.hero .art{width:100%;right:0;height:52%;top:70px;bottom:auto;opacity:.55}.page-hero .art{display:none}.yoff-ph{position:relative;width:auto;height:200px;padding:20px 20px 0}.proj .card .ph{width:45%}}
+@media (min-width:641px){.panel.sky .in{max-width:52%}}
