@@ -44,8 +44,8 @@ def page(fn, title, desc, cur, body, inner=True):
     open(os.path.join(OUT, fn), "w").write(doc)
 
 def phero(eyebrow, h1, lede, cta=""):
-    return f'''<section class="hero page-hero"><div class="art">{ELEV}</div><div class="shade"></div>
-<div class="copy"><div class="eyebrow l">{eyebrow}</div><h1 style="margin-top:14px">{h1}</h1><p class="lede">{lede}</p>{cta}</div></section>'''
+    return f'''<section class="hero page-hero"><img class="pic" src="assets/scene-hero.svg" alt="Illustration d'une résidence contemporaine au crépuscule"><div class="shade"></div>
+<div class="copy"><div class="eyebrow l">{eyebrow}</div><h1 style="margin-top:14px">{h1}</h1><p class="lede">{lede}</p>{cta}</div><span class="prov">Illustration</span></section>'''
 
 def ul(items): return '<ul class="list">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
@@ -65,13 +65,13 @@ LAUREL_R = '<svg width="13" height="34" viewBox="0 0 14 36" aria-hidden="true"><
 SKETCH = '<svg class="sketch" viewBox="0 0 700 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke="#E2D3BC" stroke-width=".8"><path d="M380 30h260v240H380zM400 50h90v70h-90zM510 50h110v130H510zM400 140h90v110h-90zM360 80h320M450 0v300M580 0v300"/><circle cx="580" cy="150" r="70"/></g></svg>'
 
 # ---------------- HOME ----------------
-home = f'''<section class="hero"><div class="art">{ELEV}</div><div class="shade"></div>
+home = f'''<section class="hero"><img class="pic" src="assets/scene-hero.svg" alt="Illustration d'une résidence contemporaine au crépuscule"><div class="shade"></div>
 <ol class="idx" aria-hidden="true"><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li></ol>
 <div class="copy"><div class="eyebrow l">Dakar — Sénégal — Patrimoine &amp; Développement</div>
 <h1>L'architecture<br>d'un <i>héritage</i>.</h1>
 <p class="lede">Nous transformons le potentiel foncier en lieux de vie contemporains, durables et porteurs de valeur.</p>
 <div class="cta"><a class="btn btn-gold" href="histoire.html">Découvrez notre vision {A}</a><a class="btn btn-line" href="investir.html">Investir avec SDI {A}</a><a class="link" href="contact.html">Parlez-nous de votre projet {A}</a></div></div>
-<span class="art-note">Dessin d'architecture — photographies à venir</span></section>
+<span class="prov">Illustration — photographies à venir</span></section>
 
 <section class="feats" aria-label="Nos compétences">
 <div class="feat">{LAUREL_L}<span class="num">59<sup>+</sup></span>{LAUREL_R}<span>Années<br>d'expertise familiale</span></div>
@@ -87,7 +87,7 @@ home = f'''<section class="hero"><div class="art">{ELEV}</div><div class="shade"
 </div></section>
 
 <section class="split">
-<div class="panel sky"><div class="yoff-ph">{slot("Photographie de la Résidence Yoff — fournie prochainement par la famille", ratio="auto", extra="height:100%")}</div><div class="in">
+<div class="panel sky"><img src="assets/scene-yoff.svg" alt="Illustration, ne représentant pas la Résidence Yoff"><span class="prov">Illustration — photos réelles de Yoff à venir</span><div class="in">
 <div class="eyebrow l">Nos réalisations parlent pour nous</div><h2>Résidence <i>Yoff</i></h2>
 <p style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.25">Moins de 150 m².<br>Une autre façon de voir grand.</p>
 <p style="max-width:330px">Découvrez comment notre famille a transformé une parcelle de moins de 150 m² à Yoff en une résidence contemporaine R+3, alliant optimisation de l'espace, confort et élégance architecturale.</p>
@@ -103,8 +103,8 @@ home = f'''<section class="hero"><div class="art">{ELEV}</div><div class="shade"
 <div><div class="eyebrow l rule-title">Nos projets</div><h2 style="font-size:clamp(32px,3vw,40px);margin-top:12px">Des projets qui façonnent le Dakar de demain.</h2>
 <p style="margin-top:14px;color:#C9D2DA;font-size:15px;max-width:400px">Notre ambition est de transformer les propriétés sous-exploitées et les terrains à fort potentiel en programmes immobiliers adaptés aux besoins d'aujourd'hui et aux aspirations des générations futures.</p>
 <p style="margin-top:16px"><a class="link g" href="projets.html" style="color:#fff">Découvrir nos projets {A}</a></p></div>
-<a class="card" href="projets.html#liberte-6">{slot("Plans approuvés à venir")}<span class="meta"><h3>Résidence<br>Liberté 6</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">En étude</span>{CIRC}</span></span></a>
-<a class="card" href="projets.html#futurs">{slot("Visuel à venir")}<span class="meta"><h3>Nos futurs<br>développements</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">À venir</span>{CIRC}</span></span></a>
+<a class="card" href="projets.html#liberte-6"><span class="thumb"><img src="assets/scene-liberte.svg" alt="Visuel d'inspiration architecturale, non contractuel"><span class="prov">Inspiration — non contractuel</span></span><span class="meta"><h3>Résidence<br>Liberté 6</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">En étude</span>{CIRC}</span></span></a>
+<a class="card" href="projets.html#futurs"><span class="thumb"><img src="assets/scene-futurs.svg" alt="Illustration de la côte de Dakar au coucher du soleil"></span><span class="meta"><h3>Nos futurs<br>développements</h3><span style="display:flex;justify-content:space-between;align-items:center"><span class="tag">À venir</span>{CIRC}</span></span></a>
 </div></section>
 
 <section class="paper band"><div class="wrap">
@@ -228,7 +228,7 @@ page("realisations.html", "Résidence Yoff R+3 – Savoir-faire architectural fa
 proj = phero("Nos projets et programmes", "Imaginer les lieux<br>de vie de <i>demain</i>.", "SDI ambitionne de développer des programmes résidentiels qui répondent aux enjeux d'optimisation foncière, de qualité architecturale et d'évolution des besoins immobiliers au Sénégal.") + f'''
 <section class="white band"><div class="wrap cols"><p class="lead">Notre stratégie repose notamment sur l'identification de propriétés anciennes et de terrains dont le potentiel peut être révélé à travers de nouveaux projets.</p><div></div></div></section>
 <section class="navy band" id="liberte-6"><div class="wrap cols">
-{slot("Résidence Liberté 6 — les visuels seront publiés après validation des plans", ratio="4/3")}
+<figure style="margin:0;position:relative"><img src="assets/scene-liberte.svg" alt="Visuel d'inspiration architecturale, non contractuel" style="width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption style="font-size:12.5px;color:#9AA8B5;margin-top:10px">Visuel d'inspiration architecturale — non contractuel. Les plans définitifs seront publiés après validation.</figcaption></figure>
 <div><span class="tag">Projet en cours d'étude</span><h2 style="font-size:clamp(36px,4vw,54px);margin-top:16px">Résidence <i>Liberté 6</i></h2><p class="lead" style="color:#fff;margin-top:8px">Un nouveau chapitre de notre héritage.</p>
 <div class="prose" style="margin-top:18px"><p>Envisagé sur une propriété familiale située à Liberté 6, Dakar, ce projet traduit notre ambition de transformer un patrimoine existant en une résidence contemporaine à forte valeur d'usage.</p><p>Le programme fait actuellement l'objet de réflexions architecturales, techniques et financières.</p><p>Notre objectif est d'étudier une solution résidentielle conciliant confort, optimisation des espaces, qualité de construction et valorisation du patrimoine.</p></div>
 <p class="notice" style="margin-top:20px">La configuration définitive, les surfaces, les disponibilités, les prix et le calendrier seront communiqués après validation.</p>
